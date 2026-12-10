@@ -28,6 +28,13 @@ FFMpeg Download and setup in Windows: [Link](https://video.stackexchange.com/que
 A C# (.NET 10) rewrite lives in `src/` and `tests/`, as the first step towards a self-contained, cross-platform app with a drag-and-drop GUI and bundled ffmpeg.
 
 - `src/AudioMultitool.Core`: the five jobs (same ffmpeg arguments as the menu above, except job 1, which now encodes all-intra H.264 with `-c:v libx264 -preset veryfast -g 1 -bf 0 -crf 18 -c:a copy`), output naming, ffmpeg discovery (bundled copy first, then PATH), progress parsing and a batch runner.
+- `src/AudioMultitool.App`: the Avalonia desktop app (Windows, macOS, Linux). Pick a job, drop files or folders (or use Browse), press Start. Every file in the queue gets the same job. For the replace-audio jobs, drop videos and audio together: files with the same name are paired.
 - `tests/AudioMultitool.Core.Tests`: unit tests, plus integration tests that run real ffmpeg when it is installed.
+- `tests/AudioMultitool.App.Tests`: view-model tests and headless UI tests.
 
-Run the tests with the .NET 10 SDK: `dotnet test --solution AudioMultitool.slnx`
+With the .NET 10 SDK:
+
+- Run the app: `dotnet run --project src/AudioMultitool.App`
+- Run the tests: `dotnet test --solution AudioMultitool.slnx`
+
+The app looks for ffmpeg in an `ffmpeg` folder next to it, then next to it directly, then on PATH. Bundling ffmpeg comes in a later phase.
