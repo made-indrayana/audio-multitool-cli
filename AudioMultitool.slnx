@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/AudioMultitool.App/AudioMultitool.App.csproj" />
     <Project Path="src/AudioMultitool.Core/AudioMultitool.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/AudioMultitool.App.Tests/AudioMultitool.App.Tests.csproj" />
     <Project Path="tests/AudioMultitool.Core.Tests/AudioMultitool.Core.Tests.csproj" />
   </Folder>
 </Solution>
