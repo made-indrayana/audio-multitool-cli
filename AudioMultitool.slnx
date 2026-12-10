@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AudioMultitool.Core/AudioMultitool.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AudioMultitool.Core.Tests/AudioMultitool.Core.Tests.csproj" />
+  </Folder>
+</Solution>
