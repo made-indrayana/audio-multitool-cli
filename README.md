@@ -22,3 +22,12 @@ FFMpeg Download and setup in Windows: [Link](https://video.stackexchange.com/que
 
 ## Planned Feature
 1. Ambisonic Audio to Video embedder
+
+## New cross-platform version (in progress)
+
+A C# (.NET 10) rewrite lives in `src/` and `tests/`, as the first step towards a self-contained, cross-platform app with a drag-and-drop GUI and bundled ffmpeg.
+
+- `src/AudioMultitool.Core`: the five jobs (same ffmpeg arguments as the menu above, except job 1, which now encodes all-intra H.264 with `-c:v libx264 -preset veryfast -g 1 -bf 0 -crf 18 -c:a copy`), output naming, ffmpeg discovery (bundled copy first, then PATH), progress parsing and a batch runner.
+- `tests/AudioMultitool.Core.Tests`: unit tests, plus integration tests that run real ffmpeg when it is installed.
+
+Run the tests with the .NET 10 SDK: `dotnet test --solution AudioMultitool.slnx`
